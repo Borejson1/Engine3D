@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Users/macie/Desktop/Dokumenty/Engine3D/vcpkg_installed/vcpkg/blds/glm/x64-windows-rel/cmake_install.cmake",
+		"C:/Users/macie/Desktop/Dokumenty/Engine3D/vcpkg_installed/vcpkg/blds/glm/x64-windows-rel/glm/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,8 @@
+# ninja log v7
+4	1506	8185494565018318	include/glad/glad.h	1bfa02566b5673fc
+4	1506	8185494565018318	src/glad.c	1bfa02566b5673fc
+4	1506	8185494565018318	C:/Users/macie/Desktop/Dokumenty/Engine3D/vcpkg_installed/vcpkg/blds/glad/x64-windows-dbg/include/glad/glad.h	1bfa02566b5673fc
+4	1506	8185494565018318	C:/Users/macie/Desktop/Dokumenty/Engine3D/vcpkg_installed/vcpkg/blds/glad/x64-windows-dbg/src/glad.c	1bfa02566b5673fc
+1507	1942	8185494566159655	CMakeFiles/glad.dir/src/glad.c.obj	e9fcf773e234dc5c
+1943	2027	8185494570523616	glad.lib	40df2e28d44753e
+2027	2139	8185494571364380	CMakeFiles/install.util	47dacc4d5d844482

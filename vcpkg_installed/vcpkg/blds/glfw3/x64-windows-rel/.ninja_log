@@ -1,0 +1,26 @@
+# ninja log v7
+33	433	8185494638555420	src/CMakeFiles/glfw.dir/monitor.c.obj	d68fb4e38de0ef04
+47	443	8185494638695562	src/CMakeFiles/glfw.dir/vulkan.c.obj	8020704f18d7bc3a
+13	464	8185494638355261	src/CMakeFiles/glfw.dir/init.c.obj	dd294054c21d342
+61	500	8185494638835684	src/CMakeFiles/glfw.dir/egl_context.c.obj	3a8a1036eb3d2f42
+41	509	8185494638635504	src/CMakeFiles/glfw.dir/platform.c.obj	4a7be85098b90c62
+54	615	8185494638765615	src/CMakeFiles/glfw.dir/window.c.obj	d1c60b78e0f7510b
+26	623	8185494638485357	src/CMakeFiles/glfw.dir/input.c.obj	b538c78fd38d6d0d
+69	631	8185494638915759	src/CMakeFiles/glfw.dir/osmesa_context.c.obj	adbe8bad2e53ce48
+4	638	8185494638265163	src/CMakeFiles/glfw.dir/context.c.obj	8e64a5894683acb9
+464	847	8185494642859341	src/CMakeFiles/glfw.dir/null_window.c.obj	ca444ce859c3e7ae
+434	855	8185494642559061	src/CMakeFiles/glfw.dir/null_init.c.obj	6433acf483af6ec6
+509	936	8185494643309749	src/CMakeFiles/glfw.dir/win32_module.c.obj	46a54f136141ae68
+500	946	8185494643229677	src/CMakeFiles/glfw.dir/null_joystick.c.obj	750517f9478a6c8f
+623	964	8185494644450787	src/CMakeFiles/glfw.dir/win32_thread.c.obj	c8b499daaac9ac53
+615	977	8185494644370718	src/CMakeFiles/glfw.dir/win32_time.c.obj	1f9593720135a675
+443	979	8185494642649152	src/CMakeFiles/glfw.dir/null_monitor.c.obj	8402a67f896c70a8
+639	1041	8185494644610929	src/CMakeFiles/glfw.dir/win32_joystick.c.obj	8a5d155b34b131b4
+946	1072	8185494647683731	src/CMakeFiles/glfw.dir/glfw.rc.res	50afbcda9205da09
+631	1111	8185494644540864	src/CMakeFiles/glfw.dir/win32_init.c.obj	bb33a50dbbb773b
+848	1247	8185494646702837	src/CMakeFiles/glfw.dir/win32_monitor.c.obj	b14b5ee5de9ba324
+937	1285	8185494647583630	src/CMakeFiles/glfw.dir/wgl_context.c.obj	5dc9dcc2f2af9d05
+855	1311	8185494646772888	src/CMakeFiles/glfw.dir/win32_window.c.obj	73265a4f81c3221f
+1311	1489	8185494652928485	src/glfw3.dll	b5f846bf97a15470
+1311	1489	8185494652928485	src/glfw3dll.lib	b5f846bf97a15470
+1489	1594	8185494653118655	CMakeFiles/install.util	36c5c99ba07cf44

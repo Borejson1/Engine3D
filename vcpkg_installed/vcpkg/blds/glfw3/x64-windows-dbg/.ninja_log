@@ -1,0 +1,26 @@
+# ninja log v7
+28	378	8185494622610942	src/CMakeFiles/glfw.dir/monitor.c.obj	68aeb21e2a39ba44
+54	425	8185494622881193	src/CMakeFiles/glfw.dir/window.c.obj	b61fcaa28d6d1b19
+21	434	8185494622540875	src/CMakeFiles/glfw.dir/input.c.obj	5ceeb9c50c80a2b0
+71	443	8185494623041329	src/CMakeFiles/glfw.dir/osmesa_context.c.obj	975aac86e900ba01
+5	451	8185494622390751	src/CMakeFiles/glfw.dir/context.c.obj	46b23c17e8225aff
+35	460	8185494622681008	src/CMakeFiles/glfw.dir/platform.c.obj	3736d5b7815fb18f
+13	469	8185494622470813	src/CMakeFiles/glfw.dir/init.c.obj	5ad2436fe04e8728
+45	601	8185494622781096	src/CMakeFiles/glfw.dir/vulkan.c.obj	aee3a584af46850b
+63	712	8185494622961260	src/CMakeFiles/glfw.dir/egl_context.c.obj	17f95c36d74d99f4
+443	739	8185494626764728	src/CMakeFiles/glfw.dir/null_joystick.c.obj	676bc911428dfc0b
+425	753	8185494626594570	src/CMakeFiles/glfw.dir/null_monitor.c.obj	6462a396b16fe489
+460	797	8185494626934875	src/CMakeFiles/glfw.dir/win32_time.c.obj	470fba26f1e42101
+434	812	8185494626674641	src/CMakeFiles/glfw.dir/null_window.c.obj	9ae9e79590084e46
+380	890	8185494626134145	src/CMakeFiles/glfw.dir/null_init.c.obj	c737da0e99cfd7fe
+469	944	8185494627024950	src/CMakeFiles/glfw.dir/win32_thread.c.obj	e4e79d2cfaf8d0e0
+452	966	8185494626844796	src/CMakeFiles/glfw.dir/win32_module.c.obj	3e8cb36ef18f40f9
+601	1028	8185494628346156	src/CMakeFiles/glfw.dir/win32_init.c.obj	d8017e150194fca6
+812	1032	8185494630448074	src/CMakeFiles/glfw.dir/glfw.rc.res	51731b906ba63366
+797	1138	8185494630327957	src/CMakeFiles/glfw.dir/wgl_context.c.obj	fc5d19e4d5ca7c7c
+712	1142	8185494629457160	src/CMakeFiles/glfw.dir/win32_joystick.c.obj	63a644aff8aa1568
+753	1145	8185494629867536	src/CMakeFiles/glfw.dir/win32_window.c.obj	e9983941cf3c9f29
+739	1162	8185494629727412	src/CMakeFiles/glfw.dir/win32_monitor.c.obj	e3429c8359091392
+1162	1423	8185494636373443	src/glfw3.dll	5f22ec98cddd2141
+1162	1423	8185494636373443	src/glfw3dll.lib	5f22ec98cddd2141
+1423	1561	8185494636563617	CMakeFiles/install.util	6af25117d235d489
