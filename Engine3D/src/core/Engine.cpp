@@ -1,4 +1,5 @@
-#include "core/Engine.h"
+#include "Engine.h"
+#include "Drawable.h"
 #include <glm/gtc/matrix_transform.hpp>
 #include <iostream>
 
@@ -28,6 +29,8 @@ Engine::Engine(int winWidth, int winHeight, const std::string& winTitle, bool is
     clearColor(0.15f, 0.45f, 0.50f, 1.0f),
     currentProjection(ProjectionType::Perspective),
     projectionMatrix(1.0f),
+    camera(glm::vec3(0.0f, 1.5f, 8.0f), glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(0.0f, 1.0f, 0.0f)),
+    lightSettings(),
     fov(60.0f),
     zNear(1.0f),
     zFar(100.0f),
@@ -158,6 +161,84 @@ void Engine::setOrthoSize(float size) {
     updateProjection();
 }
 
+void Engine::setCamera(const Camera& cam) {
+    camera = cam;
+}
+
+Camera& Engine::getCamera() {
+    return camera;
+}
+
+const Camera& Engine::getCamera() const {
+    return camera;
+}
+
+void Engine::setLightSettings(const LightSettings& settings) {
+    lightSettings = settings;
+    if (window) {
+        glMatrixMode(GL_MODELVIEW);
+        glLoadIdentity();
+        glm::mat4 view = camera.getViewMatrix();
+        glLoadMatrixf(&view[0][0]);
+        applyLighting(lightSettings);
+    }
+}
+
+LightSettings& Engine::getLightSettings() {
+    return lightSettings;
+}
+
+const LightSettings& Engine::getLightSettings() const {
+    return lightSettings;
+}
+
+void Engine::setLightingEnabled(bool enabled) {
+    lightSettings.enabled = enabled;
+    if (window) {
+        glMatrixMode(GL_MODELVIEW);
+        glLoadIdentity();
+        glm::mat4 view = camera.getViewMatrix();
+        glLoadMatrixf(&view[0][0]);
+        applyLighting(lightSettings);
+    }
+}
+
+void Engine::toggleLighting() {
+    setLightingEnabled(!lightSettings.enabled);
+    std::cout << "[Engine] Lighting: " << (lightSettings.enabled ? "ON\n" : "OFF\n");
+}
+
+void Engine::setShadeMode(ShadeMode mode) {
+    lightSettings.shadeMode = mode;
+    if (mode == ShadeMode::Flat) {
+        glShadeModel(GL_FLAT);
+    }
+    else {
+        glShadeModel(GL_SMOOTH);
+    }
+}
+
+void Engine::toggleShadeMode() {
+    if (lightSettings.shadeMode == ShadeMode::Smooth) {
+        setShadeMode(ShadeMode::Flat);
+        std::cout << "[Engine] Shade model: FLAT\n";
+    }
+    else {
+        setShadeMode(ShadeMode::Smooth);
+        std::cout << "[Engine] Shade model: SMOOTH\n";
+    }
+}
+
+void Engine::addObject(Drawable* obj) {
+    if (obj) {
+        sceneObjects.push_back(obj);
+    }
+}
+
+void Engine::clearObjects() {
+    sceneObjects.clear();
+}
+
 bool Engine::isKeyPressed(int key) const {
     if (!window || !enableKeyboard) return false;
     return glfwGetKey(window, key) == GLFW_PRESS;
@@ -196,7 +277,7 @@ bool Engine::init() {
 
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
-    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
+    glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_COMPAT_PROFILE);
     glfwWindowHint(GLFW_DOUBLEBUFFER, enableDoubleBuffering ? GLFW_TRUE : GLFW_FALSE);
 
     GLFWmonitor* monitor = fullscreen ? glfwGetPrimaryMonitor() : nullptr;
@@ -240,6 +321,13 @@ bool Engine::init() {
     }
 
     updateProjection();
+
+    glMatrixMode(GL_MODELVIEW);
+    glLoadIdentity();
+    glm::mat4 view = camera.getViewMatrix();
+    glLoadMatrixf(&view[0][0]);
+    applyLighting(lightSettings);
+
     lastFrameTime = glfwGetTime();
     std::cout << "[Engine] Initialized (OpenGL " << glGetString(GL_VERSION) << ")\n";
     return true;
@@ -266,7 +354,40 @@ void Engine::run() {
         deltaTime = elapsed;
         lastFrameTime = currentTime;
 
+        float moveSpeed = 5.0f * static_cast<float>(deltaTime);
+        if (isKeyPressed(GLFW_KEY_W)) {
+            camera.move(glm::vec3(0.0f, 0.0f, -moveSpeed));
+        }
+        if (isKeyPressed(GLFW_KEY_S)) {
+            camera.move(glm::vec3(0.0f, 0.0f, moveSpeed));
+        }
+        if (isKeyPressed(GLFW_KEY_A)) {
+            camera.move(glm::vec3(-moveSpeed, 0.0f, 0.0f));
+        }
+        if (isKeyPressed(GLFW_KEY_D)) {
+            camera.move(glm::vec3(moveSpeed, 0.0f, 0.0f));
+        }
+        if (isKeyPressed(GLFW_KEY_Q)) {
+            camera.move(glm::vec3(0.0f, moveSpeed, 0.0f));
+        }
+        if (isKeyPressed(GLFW_KEY_E)) {
+            camera.move(glm::vec3(0.0f, -moveSpeed, 0.0f));
+        }
+
         clearScreen();
+
+        glMatrixMode(GL_MODELVIEW);
+        glLoadIdentity();
+        glm::mat4 view = camera.getViewMatrix();
+        glLoadMatrixf(&view[0][0]);
+
+        applyLighting(lightSettings);
+
+        for (Drawable* obj : sceneObjects) {
+            if (obj) {
+                obj->draw();
+            }
+        }
 
         if (enableDoubleBuffering) {
             glfwSwapBuffers(window);
@@ -304,6 +425,12 @@ void Engine::updateProjection() {
     }
     else {
         projectionMatrix = glm::ortho<float>(-orthoSize * aspect, orthoSize * aspect, -orthoSize, orthoSize, zNear, zFar);
+    }
+
+    if (window) {
+        glMatrixMode(GL_PROJECTION);
+        glLoadMatrixf(&projectionMatrix[0][0]);
+        glMatrixMode(GL_MODELVIEW);
     }
 }
 
@@ -360,6 +487,12 @@ void Engine::onKey(int key, int action) {
         }
         else if (key == GLFW_KEY_TAB) {
             toggleProjection();
+        }
+        else if (key == GLFW_KEY_L) {
+            toggleLighting();
+        }
+        else if (key == GLFW_KEY_G) {
+            toggleShadeMode();
         }
         else if (key == GLFW_KEY_C) {
             static bool toggleColor = false;

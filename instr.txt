@@ -1,0 +1,39 @@
+Klawiatura:
+
+ESC - zamyka okno / kończy program
+
+P - rzutowanie perspektywiczne (Perspective)
+
+O - rzutowanie ortograficzne (Orthographic)
+
+TAB - przełącza rzutowanie (Perspective / Orthographic)
+
+L - włącza lub wyłącza oświetlenie
+
+G - przełącza cieniowanie (SMOOTH / FLAT)
+
+C - zmienia kolor tła
+
+F11 - przełącza pełny ekran (Fullscreen / Windowed)
+
+
+
+Kamera (sterowanie w Engine::run()):
+
+W / S - przód / tył (oś Z)
+
+A / D - lewo / prawo (oś X)
+
+Q / E - góra / dół (oś Y)
+
+W trybie Orthographic klawisze W i S nie przybliżają obiektów, bo rzutowanie jest równoległe.
+
+
+
+Mysz:
+
+Ruch myszy - zapisuje pozycję kursora i przesunięcie (delta)
+
+Przyciski myszy - wypisuje w konsoli numer przycisku i współrzędne kliknięcia
+
+Scroll myszy - wypisuje w konsoli wartość przesunięcia rolki

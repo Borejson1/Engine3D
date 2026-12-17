@@ -4,6 +4,11 @@
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
 #include <string>
+#include <vector>
+#include "Camera.h"
+#include "Lighting.h"
+
+class Drawable;
 
 enum class ProjectionType {
     Perspective,
@@ -41,11 +46,15 @@ private:
     glm::vec4 clearColor;
     ProjectionType currentProjection;
     glm::mat4 projectionMatrix;
+    Camera camera;
+    LightSettings lightSettings;
 
     float fov;
     float zNear;
     float zFar;
     float orthoSize;
+
+    std::vector<Drawable*> sceneObjects;
 
     static void keyCallback(GLFWwindow* win, int key, int scancode, int action, int mods);
     static void cursorPosCallback(GLFWwindow* win, double xpos, double ypos);
@@ -82,6 +91,21 @@ public:
     ProjectionType getProjectionType() const;
     void setPerspectiveParams(float fieldOfView, float nearPlane, float farPlane);
     void setOrthoSize(float size);
+
+    void setCamera(const Camera& cam);
+    Camera& getCamera();
+    const Camera& getCamera() const;
+
+    void setLightSettings(const LightSettings& settings);
+    LightSettings& getLightSettings();
+    const LightSettings& getLightSettings() const;
+    void setLightingEnabled(bool enabled);
+    void toggleLighting();
+    void setShadeMode(ShadeMode mode);
+    void toggleShadeMode();
+
+    void addObject(Drawable* obj);
+    void clearObjects();
 
     bool isKeyPressed(int key) const;
     bool isMouseButtonPressed(int button) const;
